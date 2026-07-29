@@ -1,7 +1,7 @@
 package br.com.PedroGreg.exception.handler;
 
 import br.com.PedroGreg.exception.ExceptionResponse;
-import br.com.PedroGreg.exception.UnsupportedMathOperationException;
+import br.com.PedroGreg.exception.ResourceNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -29,8 +29,8 @@ public class CustomEntityResponseHendler extends ResponseEntityExceptionHandler 
 
     }
 
-    @ExceptionHandler(UnsupportedMathOperationException.class)
-    public final ResponseEntity<ExceptionResponse> handlerBadRequestExceptions(Exception e, WebRequest request){
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public final ResponseEntity<ExceptionResponse> handlerNotFoundExceptions(Exception e, WebRequest request){
 
     ExceptionResponse response = new ExceptionResponse(
             new Date(),
@@ -38,7 +38,7 @@ public class CustomEntityResponseHendler extends ResponseEntityExceptionHandler 
             request.getDescription(false)
     );
 
-    return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+    return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
 
     }
 }
