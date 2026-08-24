@@ -1,20 +1,20 @@
-package br.com.PedroGreg.data.dto.v2;
+package br.com.PedroGreg.data.dto;
+
+import jakarta.persistence.*;
 
 import java.io.Serializable;
-import java.util.Date;
 import java.util.Objects;
 
-public class PersonDTOV2 implements Serializable {
+public class PersonDTO implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private Long id;
     private String firstName;
     private String lastName;
-    private Date birthdy;
     private String address;
     private String gender;
 
-    public PersonDTOV2() {
+    public PersonDTO() {
     }
 
     public Long getId() {
@@ -57,23 +57,14 @@ public class PersonDTOV2 implements Serializable {
         this.gender = gender;
     }
 
-    public Date getBirthdy() {
-        return birthdy;
-    }
-
-    public void setBirthdy(Date birthdy) {
-        this.birthdy = birthdy;
-    }
-
     @Override
     public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        PersonDTOV2 that = (PersonDTOV2) o;
-        return Objects.equals(id, that.id) && Objects.equals(firstName, that.firstName) && Objects.equals(lastName, that.lastName) && Objects.equals(birthdy, that.birthdy) && Objects.equals(address, that.address) && Objects.equals(gender, that.gender);
+        if (!(o instanceof PersonDTO person)) return false;
+        return Objects.equals(id, person.id) && Objects.equals(firstName, person.firstName) && Objects.equals(lastName, person.lastName) && Objects.equals(address, person.address) && Objects.equals(gender, person.gender);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, firstName, lastName, birthdy, address, gender);
+        return Objects.hash(id, firstName, lastName, address, gender);
     }
 }

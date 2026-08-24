@@ -3,7 +3,7 @@ package br.com.PedroGreg.unitetests.mapper.mocks;
 import java.util.ArrayList;
 import java.util.List;
 
-import br.com.PedroGreg.data.dto.v1.PersonDTO;
+import br.com.PedroGreg.data.dto.PersonDTO;
 import br.com.PedroGreg.model.Person;
 
 public class MockPerson {

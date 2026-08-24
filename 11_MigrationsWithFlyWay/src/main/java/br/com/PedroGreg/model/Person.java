@@ -22,9 +22,6 @@ public class Person implements Serializable {
     @Column(name = "last_name", nullable = false, length = 80)
     private String lastName;
 
-//    @Column(name = "birthday", nullable = true, length = 80)
-//    private Date birthday;
-
     @Column(nullable = false, length = 255)
     private String address;
 
