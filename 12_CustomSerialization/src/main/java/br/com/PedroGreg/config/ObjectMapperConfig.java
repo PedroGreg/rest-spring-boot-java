@@ -8,12 +8,13 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class ObjectMapperConfig {
-    @Bean
+@Bean
     public ObjectMapper objectMapper(){
-        ObjectMapper mapper = new ObjectMapper();
-        SimpleFilterProvider filters = new SimpleFilterProvider()
-                .addFilter("PersonFilter", SimpleBeanPropertyFilter.serializeAllExcept("sensitiveData"));
-        mapper.setFilterProvider(filters);
-        return mapper;
-    }
+    ObjectMapper mapper = new ObjectMapper();
+    SimpleFilterProvider filters = new SimpleFilterProvider()
+            .addFilter("personFilter", SimpleBeanPropertyFilter
+                    .serializeAllExcept("sensitiveData"));
+    mapper.setFilterProvider(filters);
+    return mapper;
+}
 }

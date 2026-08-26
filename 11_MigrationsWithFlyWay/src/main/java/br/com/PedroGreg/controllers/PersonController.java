@@ -9,7 +9,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 @RestController
@@ -32,11 +31,7 @@ public class PersonController {
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public PersonDTO findById(@PathVariable("id") Long id){
-        var person = service.findById(id);
-        person.setBirthday(new Date());
-        person.setPhoneNumber("+55 (21) 9283-1029");
-        person.setSensitiveData("Sensitive DATA");
-        return person;
+        return service.findById(id);
     }
 
     @PostMapping(value = "/create",

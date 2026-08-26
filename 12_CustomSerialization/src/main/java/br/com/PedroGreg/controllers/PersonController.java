@@ -9,7 +9,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/person/v1")
@@ -26,12 +28,20 @@ public class PersonController {
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     public List<PersonDTO> findAll(){
-        return service.findAll();
+        List<PersonDTO> all = service.findAll().stream().map(personDTO -> {
+            personDTO.setBirthDay(new Date());
+            return personDTO;
+        }).collect(Collectors.toList());
+        return all;
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public PersonDTO findById(@PathVariable("id") Long id){
-        return service.findById(id);
+        var dto = service.findById(id);
+        dto.setBirthDay(new Date());
+            dto.setPhoneNumber("+55 (32) 9283-1200");
+            dto.setSensitiveData("Foo Bar");
+        return dto;
     }
 
     @PostMapping(value = "/create",

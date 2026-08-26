@@ -28,24 +28,13 @@ public class PersonService {
     public List<PersonDTO> findAll(){
         logger.info("Finding all People");
 
-//        List<Person> people = new ArrayList<Person>();
-//        for(int i = 0; i < 8; i++){
-//            PersonDTO person = mockPerson(i);
-//            people.add(person);
-//        }
+
         return parseListObjects(repository.findAll(), PersonDTO.class);
     }
 
     public PersonDTO findById(Long id){
         logger.info("Finding one person");
 
-//        Person person = new Person();
-//        person.setId(counter.incrementAndGet());
-//        person.setFirstName("Pedro");
-//        person.setLastName("Gregorio");
-//        person.setAddress("Address 01 - MG");
-//        person.setGender("Male");
-//        return repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("No records found for this ID"));
         var entity = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("No records found for this ID"));
         return parseObject(entity, PersonDTO.class);
     }
@@ -60,7 +49,6 @@ public class PersonService {
         logger.info("Updating one person id: " + id);
 
         Person entity = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("No records found for this ID"));
-        //Person entity = repository.findById(person.getId()).orElseThrow(() -> new ResourceNotFoundException("No records found for this ID"));
         entity.setFirstName(person.getFirstName());
         entity.setLastName(person.getLastName());
         entity.setAddress(person.getAddress());
@@ -76,6 +64,23 @@ public class PersonService {
 
         repository.delete(entity);
     }
+
+//Person entity = repository.findById(person.getId()).orElseThrow(() -> new ResourceNotFoundException("No records found for this ID"));
+
+
+//        Person person = new Person();
+//        person.setId(counter.incrementAndGet());
+//        person.setFirstName("Pedro");
+//        person.setLastName("Gregorio");
+//        person.setAddress("Address 01 - MG");
+//        person.setGender("Male");
+//        return repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("No records found for this ID"));
+
+//        List<Person> people = new ArrayList<Person>();
+//        for(int i = 0; i < 8; i++){
+//            PersonDTO person = mockPerson(i);
+//            people.add(person);
+//        }
 
 //    private Person mockPerson(int i){
 //        Person person = new Person();
